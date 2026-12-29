@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SIKEPO HONORER">
+  <title>SIKEPO GPS - Guru Honorer SMPN 65 Bandung</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B2A5B;
+      --navy-dark: #061836;
+      --gold: #F2B705;
+      --blue: #2563EB;
+      --green: #10B981;
+      --red: #EF4444;
+      --amber: #F59E0B;
+      --bg: #F4F6FB;
+      --card: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(150deg, var(--navy-dark) 0%, var(--navy) 55%, #1E3A8A 100%);
+      color: #1E293B;
+      padding: 16px;
+      padding-top: max(16px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      padding: 6px 4px;
+    }
+    .logo-wrap {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--gold); color: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px; overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.65); flex-shrink: 0;
+    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .brand h1 { font-size: 18px; font-weight: 800; line-height: 1.15; }
+    .brand p { font-size: 11px; color: #CBD5E1; }
+
+    .hidden { display: none !important; }
+
+    h2.title { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .subtitle { font-size: 12px; color: #64748B; margin-bottom: 16px; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid #CBD5E1; font-size: 16px; outline: none; margin-bottom: 12px;
+      -webkit-appearance: none; appearance: none;
+    }
+    input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.16); }
+
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #153D7A; }
+    .btn-in { background: var(--green); color: #fff; }
+    .btn-out { background: var(--blue); color: #fff; }
+    .btn-ghost { background: #F1F5F9; color: #334155; padding: 8px 12px; font-size: 12px; width: auto; }
+    .btn-danger { background: #FEE2E2; color: #991B1B; padding: 8px 12px; font-size: 12px; width: auto; }
+
+    .clock-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 14px;
+      color: #fff;
+      text-align: center;
+    }
+    .clock-time { font-size: 32px; font-weight: 800; color: var(--gold); letter-spacing: 1px; line-height: 1.1; }
+    .clock-date { font-size: 12px; color: #E2E8F0; margin-top: 3px; }
+    .sched-line { font-size: 11px; color: #F8FAFC; margin-top: 8px; opacity: 0.9; }
+
+    .user-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .user-name { font-size: 15px; font-weight: 700; color: var(--navy); }
+    .user-meta { font-size: 11px; color: #64748B; }
+
+    .gps-box {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 14px;
+      padding: 12px; margin: 12px 0; font-size: 12px;
+    }
+    .gps-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-ok { background: #D1FAE5; color: #065F46; }
+    .badge-no { background: #FEE2E2; color: #991B1B; }
+    .badge-wait { background: #FEF3C7; color: #92400E; }
+
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .sum-item {
+      background: var(--bg); border-radius: 12px; padding: 10px; text-align: center;
+      border-top: 3px solid var(--navy);
+    }
+    .sum-lbl { font-size: 10px; color: #64748B; font-weight: 600; }
+    .sum-val { font-size: 17px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .sum-sub { font-size: 10px; color: #475569; margin-top: 2px; }
+
+    .alert {
+      padding: 11px 13px; border-radius: 12px; font-size: 12px; font-weight: 500;
+      margin-top: 12px; display: none;
+    }
+    .alert.show { display: block; }
+    .alert-success { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .alert-warning { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    .alert-error { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+
+    .dev-note { font-size: 10px; color: #CBD5E1; text-align: center; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <div class="brand">
+      <div class="logo-wrap" id="logoWrap">65</div>
+      <div>
+        <h1>SIKEPO GPS — HONORER</h1>
+        <p>SMPN 65 Bandung • Presensi Guru Honorer</p>
+      </div>
+    </div>
+
+    <div class="clock-card">
+      <div class="clock-time" id="liveClock">00:00:00</div>
+      <div class="clock-date" id="liveDate">Memuat tanggal...</div>
+      <div class="sched-line" id="schedLine">Memuat jadwal hari ini...</div>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div class="card" id="loginCard">
+      <h2 class="title">Masuk Akun Guru Honorer</h2>
+      <p class="subtitle">Gunakan username dan password SIKEPO Anda.</p>
+      <form onsubmit="doLogin(event)">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Masukkan username" autocomplete="username" autocapitalize="none" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Masukkan password" autocomplete="current-password" required>
+        <button type="submit" class="btn btn-primary" id="btnLogin">Masuk</button>
+      </form>
+      <div class="alert" id="loginAlert"></div>
+    </div>
+
+    <!-- DASHBOARD CARD -->
+    <div class="card hidden" id="dashCard">
+      <div class="user-bar">
+        <div>
+          <div class="user-name" id="uNama">-</div>
+          <div class="user-meta" id="uMeta">-</div>
+        </div>
+        <button class="btn btn-danger" onclick="doLogout()">Keluar</button>
+      </div>
+
+      <div class="gps-box">
+        <div class="gps-head">
+          <b>Status Lokasi GPS</b>
+          <span class="badge badge-wait" id="gpsBadge">Mencari GPS...</span>
+        </div>
+        <div id="gpsDetail">Menunggu pembacaan lokasi perangkat...</div>
+        <div style="margin-top:8px;">
+          <button class="btn btn-ghost" onclick="refreshGps()">↻ Perbarui Lokasi</button>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <button class="btn btn-in" id="btnDatang" onclick="submitAbsen('DATANG')" disabled>Absen Datang</button>
+        <button class="btn btn-out" id="btnPulang" onclick="submitAbsen('PULANG')" disabled>Absen Pulang</button>
+      </div>
+
+      <div class="alert" id="dashAlert"></div>
+
+      <div class="summary-grid">
+        <div class="sum-item">
+          <div class="sum-lbl">DATANG</div>
+          <div class="sum-val" id="valDatang">--:--</div>
+          <div class="sum-sub" id="subDatang">Belum absen</div>
+        </div>
+        <div class="sum-item" style="border-top-color: var(--blue);">
+          <div class="sum-lbl">PULANG</div>
+          <div class="sum-val" id="valPulang">--:--</div>
+          <div class="sum-sub" id="subPulang">Belum absen</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dev-note" id="devNote">Device ID: -</div>
+  </div>
+
+  <script>
+    // URL Google Apps Script Web App API (doGet / doPost)
+    const API_URL = 'https://script.google.com/macros/s/AKfycby3c1kxzJ-qLFkndyM_aLyRwBfrovmb_ZD4oSlVzOzUHgT1MUehm-_ajhLqZTQMJ1dYHg/exec';
+
+    const state = {
+      user: null,
+      lokasiSekolah: { latitude: 0, longitude: 0, radiusMeter: 30 },
+      currentPos: null,
+      jarak: null,
+      deviceId: getOrCreateDeviceId()
+    };
+
+    document.getElementById('devNote').textContent = 'Device ID: ' + state.deviceId;
+
+    // Helper pemanggilan API menggunakan fetch (text/plain agar bebas CORS preflight di iPhone Safari)
+    async function callApi(action, data = {}) {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...data }),
+        redirect: 'follow'
+      });
+
+      if (!response.ok) {
+        throw new Error('HTTP ' + response.status + ' — Gagal menghubungi server.');
+      }
+
+      const text = await response.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('Respons server bukan JSON yang valid.');
+      }
+    }
+
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem('sikepo_honorer_device_id');
+      if (!id) {
+        id = 'IOS-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+        localStorage.setItem('sikepo_honorer_device_id', id);
+      }
+      return id;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString('id-ID', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).replace(/\./g, ':');
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function showAlert(id, type, msg) {
+      const el = document.getElementById(id);
+      el.className = 'alert show alert-' + type;
+      el.textContent = msg;
+    }
+
+    function hideAlert(id) {
+      document.getElementById(id).className = 'alert';
+    }
+
+    async function initApp() {
+      try {
+        const res = await fetch(API_URL + '?action=init', { method: 'GET', redirect: 'follow' });
+        const data = await res.json();
+        if (data.logoUrl) {
+          document.getElementById('logoWrap').innerHTML = `<img src="${data.logoUrl}" alt="Logo">`;
+        }
+        if (data.lokasi) {
+          state.lokasiSekolah = data.lokasi;
+        }
+        if (data.jadwal) {
+          const j = data.jadwal;
+          document.getElementById('schedLine').textContent = j.jenis === 'LIBUR'
+            ? `Jadwal Hari Ini: LIBUR (${j.alasan || data.hari})`
+            : `Jadwal Guru: Datang ${j.jamDatang} (tol. ${j.toleransiMenit} mnt) • Pulang ${j.jamPulang}`;
+        }
+      } catch (err) {
+        document.getElementById('schedLine').textContent = 'Gagal memuat jadwal. Periksa koneksi internet.';
+      }
+
+      const savedUser = localStorage.getItem('sikepo_honorer_user');
+      if (savedUser) {
+        try {
+          state.user = JSON.parse(savedUser);
+          enterDashboard();
+          refreshStatus();
+        } catch (e) {
+          localStorage.removeItem('sikepo_honorer_user');
+        }
+      }
+    }
+
+    async function doLogin(e) {
+      e.preventDefault();
+      hideAlert('loginAlert');
+      const btn = document.getElementById('btnLogin');
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
+
+      try {
+        const res = await callApi('login', {
+          username,
+          password,
+          deviceId: state.deviceId
+        });
+
+        if (res.status !== 'success') {
+          showAlert('loginAlert', 'error', res.pesan || 'Login gagal.');
+          return;
+        }
+
+        state.user = res.user;
+        localStorage.setItem('sikepo_honorer_user', JSON.stringify(res.user));
+        enterDashboard();
+        renderStatus(res.hariIni);
+      } catch (err) {
+        showAlert('loginAlert', 'error', 'Gagal terhubung: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Masuk';
+      }
+    }
+
+    function doLogout() {
+      localStorage.removeItem('sikepo_honorer_user');
+      state.user = null;
+      document.getElementById('dashCard').classList.add('hidden');
+      document.getElementById('loginCard').classList.remove('hidden');
+      document.getElementById('password').value = '';
+      hideAlert('dashAlert');
+    }
+
+    function enterDashboard() {
+      document.getElementById('loginCard').classList.add('hidden');
+      document.getElementById('dashCard').classList.remove('hidden');
+      document.getElementById('uNama').textContent = state.user.nama;
+      document.getElementById('uMeta').textContent = `${state.user.mataPelajaran || state.user.jenisPtk} • ${state.user.status}`;
+      refreshGps();
+    }
+
+    async function refreshStatus() {
+      if (!state.user) return;
+      try {
+        const res = await callApi('status', {
+          username: state.user.username,
+          deviceId: state.deviceId
+        });
+        if (res.status === 'success') {
+          renderStatus(res.hariIni);
+        } else if (res.kode === 'DEVICE_LOCKED') {
+          doLogout();
+          showAlert('loginAlert', 'error', res.pesan);
+        }
+      } catch (err) {
+        console.warn('Gagal menyegarkan status:', err);
+      }
+    }
+
+    function renderStatus(hariIni) {
+      const absen = hariIni && hariIni.absen ? hariIni.absen : null;
+      if (absen && absen.jamDatang) {
+        document.getElementById('valDatang').textContent = absen.jamDatang.substring(0, 5);
+        document.getElementById('subDatang').textContent = absen.statusDatang || 'HADIR';
+      } else {
+        document.getElementById('valDatang').textContent = '--:--';
+        document.getElementById('subDatang').textContent = 'Belum absen';
+      }
+
+      if (absen && absen.jamPulang) {
+        document.getElementById('valPulang').textContent = absen.jamPulang.substring(0, 5);
+        document.getElementById('subPulang').textContent = absen.statusPulang || 'PULANG';
+      } else {
+        document.getElementById('valPulang').textContent = '--:--';
+        document.getElementById('subPulang').textContent = 'Belum absen';
+      }
+
+      updateButtons();
+    }
+
+    function hitungJarak(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function refreshGps() {
+      const badge = document.getElementById('gpsBadge');
+      const detail = document.getElementById('gpsDetail');
+      badge.className = 'badge badge-wait';
+      badge.textContent = 'Mencari GPS...';
+      detail.textContent = 'Membaca koordinat perangkat...';
+
+      if (!navigator.geolocation) {
+        badge.className = 'badge badge-no';
+        badge.textContent = 'GPS Tidak Didukung';
+        detail.textContent = 'Browser ini tidak mendukung Geolocation.';
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(pos => {
+        state.currentPos = {
+          latitude: pos.coords.latitude,
+          longitude: pos.coords.longitude,
+          accuracy: Math.round(pos.coords.accuracy || 0)
+        };
+        const sk = state.lokasiSekolah;
+        const jarak = Math.round(hitungJarak(
+          state.currentPos.latitude, state.currentPos.longitude,
+          sk.latitude, sk.longitude
+        ));
+        state.jarak = jarak;
+        const inRadius = sk.latitude === 0 || sk.longitude === 0 || jarak <= sk.radiusMeter;
+
+        badge.className = 'badge ' + (inRadius ? 'badge-ok' : 'badge-no');
+        badge.textContent = inRadius ? `Dalam Radius (${jarak} m)` : `Di Luar Radius (${jarak} m)`;
+        detail.textContent = `Jarak ke SMPN 65: ${jarak} m (maks. ${sk.radiusMeter} m) • Akurasi ±${state.currentPos.accuracy} m`;
+        updateButtons();
+      }, err => {
+        badge.className = 'badge badge-no';
+        badge.textContent = 'GPS Gagal';
+        let alasan = err.message;
+        if (err.code === 1) {
+          alasan = 'Izin lokasi ditolak. Buka Pengaturan iPhone → Privasi → Layanan Lokasi → Situs Web Safari → Saat Menggunakan App & aktifkan Lokasi Tepat.';
+        } else if (err.code === 2) {
+          alasan = 'Sinyal lokasi tidak tersedia. Pastikan GPS/Wi-Fi aktif lalu coba lagi.';
+        } else if (err.code === 3) {
+          alasan = 'Waktu pembacaan GPS habis (timeout). Pindah ke area terbuka lalu ketuk Perbarui Lokasi.';
+        }
+        detail.textContent = alasan;
+        state.currentPos = null;
+        state.jarak = null;
+        updateButtons();
+      }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 10000 });
+    }
+
+    function updateButtons() {
+      const sk = state.lokasiSekolah;
+      const inRadius = state.currentPos && state.jarak !== null &&
+        (sk.latitude === 0 || sk.longitude === 0 || state.jarak <= sk.radiusMeter);
+      document.getElementById('btnDatang').disabled = !inRadius;
+      document.getElementById('btnPulang').disabled = !inRadius;
+    }
+
+    async function submitAbsen(mode) {
+      if (!state.user || !state.currentPos) {
+        showAlert('dashAlert', 'warning', 'Tunggu pembacaan lokasi GPS selesai.');
+        return;
+      }
+      hideAlert('dashAlert');
+      document.getElementById('btnDatang').disabled = true;
+      document.getElementById('btnPulang').disabled = true;
+
+      try {
+        const res = await callApi('absen', {
+          username: state.user.username,
+          deviceId: state.deviceId,
+          mode: mode,
+          latitude: state.currentPos.latitude,
+          longitude: state.currentPos.longitude,
+          diinputOleh: 'WEB_GPS'
+        });
+
+        showAlert(
+          'dashAlert',
+          res.status === 'success' ? 'success' : (res.status === 'warning' ? 'warning' : 'error'),
+          res.pesan || 'Selesai memproses absensi.'
+        );
+        if (res.hariIni) {
+          renderStatus(res.hariIni);
+        } else {
+          updateButtons();
+        }
+      } catch (err) {
+        showAlert('dashAlert', 'error', 'Gagal mengirim absensi: ' + err.message);
+        updateButtons();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
